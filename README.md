@@ -1,70 +1,193 @@
-# Getting Started with Create React App
+# API Integration Lab (React)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Overview
 
-## Available Scripts
+Lab ini berfokus pada integrasi API eksternal ke dalam aplikasi React. Aplikasi akan mengambil data pengguna dari API dan menampilkannya secara dinamis di antarmuka pengguna.
 
-In the project directory, you can run:
+Konsep utama yang digunakan:
 
-### `npm start`
+* Fetch API
+* Asynchronous JavaScript
+* State Management dengan React Hooks
+* Rendering data dinamis
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Learning Objectives
 
-### `npm test`
+Setelah menyelesaikan lab ini, saya mampu:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+* Mengambil data dari API menggunakan `fetch`
+* Mengelola state dengan `useState`
+* Menggunakan `useEffect` untuk operasi asynchronous
+* Menampilkan data API secara dinamis
+* Menangani error saat pengambilan data
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npx create-react-app api-integration-lab
+cd api-integration-lab
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## API yang Digunakan
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```text
+https://jsonplaceholder.typicode.com/users
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+API ini menyediakan data user berupa nama dan email.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Project Structure
 
-## Learn More
+```
+src/
+├── App.js
+├── User.js
+├── App.css
+├── index.js
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Features Implemented
 
-### Code Splitting
+### 1. Fetch Data dari API
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Menggunakan `fetch()` untuk mengambil data user dari API eksternal.
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 2. State Management
 
-### Making a Progressive Web App
+Menggunakan `useState` untuk:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+* Menyimpan data user
+* Menangani loading
+* Menangani error
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 3. useEffect
 
-### Deployment
+Digunakan untuk menjalankan fetch data saat komponen pertama kali dimuat.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+### 4. Rendering Data
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Data user ditampilkan menggunakan `.map()` ke dalam komponen `User`.
+
+---
+
+### 5. Error Handling
+
+Menggunakan `try...catch` untuk menangani error saat fetch API.
+
+---
+
+### 6. Loading State
+
+Menampilkan teks "Loading users..." saat data masih diambil.
+
+---
+
+## Expected Output
+
+### Saat Loading
+
+```
+Loading users...
+```
+
+### Setelah Berhasil
+
+```
+User List
+
+Leanne Graham
+Email: ...
+
+Ervin Howell
+Email: ...
+```
+
+---
+
+## Run Project
+
+```bash
+npm install
+npm start
+```
+
+Buka di browser:
+
+```
+http://localhost:3000
+```
+
+---
+
+## Validation Checklist
+
+### Fetch API
+
+✔ Data berhasil diambil dari API
+✔ Tidak terjadi error
+
+### State Management
+
+✔ useState digunakan dengan benar
+✔ Data tersimpan dalam state
+
+### useEffect
+
+✔ Berjalan hanya sekali saat load
+
+### Rendering
+
+✔ Data tampil menggunakan `.map()`
+✔ Setiap item memiliki `key`
+
+### Error Handling
+
+✔ Error ditangani dengan baik
+
+---
+
+## Challenges Encountered
+
+* Awalnya mengalami kesulitan memahami penggunaan `useEffect`
+* Terjadi error saat fetch API karena kesalahan penulisan URL
+* Bingung dalam menampilkan data menggunakan `.map()`
+
+---
+
+## Solutions
+
+* Menggunakan `useEffect` untuk menjalankan fetch saat komponen dimuat
+* Memperbaiki URL API
+* Menggunakan `.map()` untuk menampilkan list data
+
+---
+
+## Technologies Used
+
+* React
+* JavaScript (ES6)
+* Fetch API
+* Create React App
+
+---
+
+## Author
+
+Yuna
